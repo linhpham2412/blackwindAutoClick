@@ -1,0 +1,97 @@
+# Blackwind AutoClick Configuration
+# Copy this file to config.yaml and adjust for your target window.
+
+window:
+  # Match by title substring (case-insensitive), or use title_regex / process_name / hwnd
+  title: "Train Empire"
+  # title_regex: ".*Notepad.*"
+  process_name: "YourPhoneAppProxyHost"
+  hwnd: 198032
+  # If the target window is minimized, restore it without stealing focus (SW_SHOWNOACTIVATE)
+  restore_if_minimized: true
+
+scanner:
+  # Seconds between scan cycles
+  interval_sec: 0.5
+  # Wait this many seconds after an element first appears before taking action (can also set per-rule)
+  delay_sec: 1
+  # Act on all matching elements in a single scan cycle instead of stopping after the first
+  act_on_all: true
+  # Phone Link / WinUI 3 ignores PostMessage; use send_input with cursor restore
+  input_mode: "send_input"
+  activate_window: true     # Do NOT pop/bring window to top when clicking
+  restore_cursor: true
+  restore_focus: true
+  # Global hotkeys (F1-F12 supported via Win32 GetAsyncKeyState)
+  pause_hotkey: "F8"
+  stop_hotkey: "F9"
+  # Optional: save debug frames with bounding boxes when --debug is enabled
+  debug_dir: "debug_frames"
+
+# Rules are evaluated each scan cycle:
+# 1. 'blocker' rules: if any blocker is visible, the entire cycle is skipped.
+# 2. 'ignore' rules: any candidate click/input overlapping an ignored element is skipped.
+# 3. 'click' / 'input_text' rules: sorted by priority (higher number = higher priority).
+#    The highest-priority visible rule not on cooldown is executed.
+rules:
+  - name: "money"
+    match_type: "template"
+    template: "templates/money.png"
+    confidence: 0.75
+    action: "click"
+    match_all: true          # Click all matching 'money' icons on screen, including any that remain
+    delay_sec: 1           # Wait 0.5s after appearing before clicking (override scanner.delay_sec)
+    cooldown_sec: 0.5        # Retry quickly if an element stayed on screen
+    priority: 50
+    # Optional region: [83, 294, 67, 50]
+  - name: "passengerReady"
+    match_type: "template"
+    template: "templates/passengerReady.png"
+    confidence: 0.75
+    action: "click"
+    match_all: true          # Click all matching 'money' icons on screen, including any that remain
+    delay_sec: 0.5           # Wait 0.5s after appearing before clicking (override scanner.delay_sec)
+    cooldown_sec: 0.5        # Retry quickly if an element stayed on screen
+    priority: 50
+    # Optional region: [193, 591, 60, 63]
+  - name: "paintShopReady"
+    match_type: "template"
+    template: "templates/paintShopReady.png"
+    confidence: 0.75
+    action: "click"
+    match_all: true          # Click all matching 'money' icons on screen, including any that remain
+    delay_sec: 0.5           # Wait 0.5s after appearing before clicking (override scanner.delay_sec)
+    cooldown_sec: 0.5        # Retry quickly if an element stayed on screen
+    priority: 50
+    # Optional region: [95, 518, 59, 61]
+  - name: "coalReady"
+    match_type: "template"
+    template: "templates/coalReady.png"
+    confidence: 0.75
+    action: "click"
+    match_all: true          # Click all matching 'money' icons on screen, including any that remain
+    delay_sec: 0.5           # Wait 0.5s after appearing before clicking (override scanner.delay_sec)
+    cooldown_sec: 0.5        # Retry quickly if an element stayed on screen
+    priority: 50
+    # Optional region: [128, 532, 60, 61]
+  - name: "upgrademodal"
+    match_type: "template"
+    template: "templates/upgrademodal.png"
+    confidence: 0.85
+    action: "click"
+    match_all: true          # Click all matching 'money' icons on screen, including any that remain
+    delay_sec: 0           # Wait 0.5s after appearing before clicking (override scanner.delay_sec)
+    cooldown_sec: 0.5        # Retry quickly if an element stayed on screen
+    priority: 40
+    offset: [0, -100]           # [dx, dy] pixels from element center (e.g. [0, -150] to click above/outside)
+    # Optional region: [97, 509, 164, 60]
+  - name: "claim reward"
+    match_type: "template"
+    template: "templates/claim reward.png"
+    confidence: 0.55
+    action: "click"
+    match_all: true          # Click all matching 'money' icons on screen, including any that remain
+    delay_sec: 0           # Wait 0.5s after appearing before clicking (override scanner.delay_sec)
+    cooldown_sec: 0.5  
+    priority: 30
+    # Optional region: [219, 166, 131, 60]

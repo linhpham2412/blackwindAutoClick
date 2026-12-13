@@ -1,0 +1,6 @@
+pywin32>=306
+opencv-python>=4.9.0
+numpy>=1.26.0
+pillow>=10.0.0
+pyyaml>=6.0
+rapidocr-onnxruntime>=1.2.0

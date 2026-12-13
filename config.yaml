@@ -1,0 +1,68 @@
+# Blackwind AutoClick Configuration
+# Copy this file to config.yaml and adjust for your target window.
+
+window:
+  # Match by title substring (case-insensitive), or use title_regex / process_name / hwnd
+  title: "Notepad"
+  # title_regex: ".*Notepad.*"
+  # process_name: "notepad.exe"
+  # hwnd: 0
+  # If the target window is minimized, restore it without stealing focus (SW_SHOWNOACTIVATE)
+  restore_if_minimized: true
+
+scanner:
+  # Seconds between scan cycles
+  interval_sec: 0.5
+  # Global hotkeys (F1-F12 supported via Win32 GetAsyncKeyState)
+  pause_hotkey: "F8"
+  stop_hotkey: "F9"
+  # Optional: save debug frames with bounding boxes when --debug is enabled
+  debug_dir: "debug_frames"
+
+# Rules are evaluated each scan cycle:
+# 1. 'blocker' rules: if any blocker is visible, the entire cycle is skipped.
+# 2. 'ignore' rules: any candidate click/input overlapping an ignored element is skipped.
+# 3. 'click' / 'input_text' rules: sorted by priority (higher number = higher priority).
+#    The highest-priority visible rule not on cooldown is executed.
+rules:
+  - name: "skip_error_popup"
+    match_type: "ocr"           # "template" or "ocr"
+    text: "Connection Lost"
+    action: "blocker"           # "click", "input_text", "ignore", or "blocker"
+    priority: 100
+
+  - name: "do_not_click_cancel"
+    match_type: "ocr"
+    text: "Cancel"
+    action: "ignore"
+    priority: 90
+
+  - name: "enter_username"
+    match_type: "template"
+    template: "templates/username_box.png"
+    confidence: 0.85
+    action: "input_text"
+    text: "PlayerOne"
+    clear_first: true           # Sends Ctrl+A + Backspace before typing
+    press_enter: false
+    priority: 80
+    cooldown_sec: 5.0
+    # Optional search region [x, y, width, height] in client coordinates
+    # region: [100, 100, 400, 300]
+
+  - name: "click_confirm_button"
+    match_type: "ocr"
+    text: "Confirm"
+    action: "click"
+    button: "left"              # "left", "right", or "double"
+    offset: [0, 0]              # [dx, dy] offset from element center
+    priority: 70
+    cooldown_sec: 2.0
+
+  - name: "click_start_icon"
+    match_type: "template"
+    template: "templates/start_btn.png"
+    confidence: 0.85
+    action: "click"
+    priority: 50
+    cooldown_sec: 1.0
